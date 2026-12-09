@@ -51,3 +51,15 @@ CREATE TABLE IF NOT EXISTS response_actions (
         FOREIGN KEY (incident_id) REFERENCES incidents(id)
         ON DELETE CASCADE ON UPDATE CASCADE
 );
+INSERT IGNORE INTO locations (code, name, region) VALUES
+('LOC-01', 'Річка Ворскла (ділянка 1)', 'Полтавська область'),
+('LOC-02', 'Промзона №2', 'Полтавська область');
+
+INSERT INTO incidents (location_id, title, description, state, f1, f2, f3, risk_index) VALUES
+    (1, 'Перевищення показників забруднення води', 'Зафіксовано відхилення норми під час планового обстеження', 'REGISTERED', 75.0, 60.0, 50.0, 63.5);
+
+INSERT INTO observations (incident_id, metric_name, value, threshold, duration_score, scale_score) VALUES
+    (1, 'Turbidity', 18.5, 10.0, 60.0, 50.0);
+
+INSERT INTO response_actions (incident_id, action_type, executor, planned_date) VALUES
+    (1, 'Відбір проб та локалізація джерела', 'Інспекція з охорони довкілля', '2026-12-05');

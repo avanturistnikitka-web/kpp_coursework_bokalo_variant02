@@ -9,7 +9,6 @@ import ua.edu.coursework.eco.service.RiskCalculator;
 import static org.junit.jupiter.api.Assertions.*;
 
 class EcoSystemLogicTest {
-
     private final IncidentService incidentService = new IncidentService();
 
     @Test
