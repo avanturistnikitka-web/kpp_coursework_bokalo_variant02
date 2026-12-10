@@ -1,4 +1,5 @@
-﻿CREATE DATABASE IF NOT EXISTS eco_incidents
+﻿DROP DATABASE IF EXISTS eco_incidents;
+CREATE DATABASE IF NOT EXISTS eco_incidents
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
